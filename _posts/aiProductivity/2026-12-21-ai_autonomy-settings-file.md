@@ -27,7 +27,7 @@ Feng, McDonald and Zhang's [Levels of Autonomy for AI Agents](https://arxiv.org/
 
 ## The rubber stamp is the real failure mode
 
-I was reading [Anthropic's research post](https://www.anthropic.com/research/claude-code-auto-mode) where they published the numbers to quantify it. The team says manual approval prompts "sit in the middle, and in practice users accept 93% of them anyway." I learnt a new term from that research: approval fatigue, "where people stop paying close attention to what they're approving."
+I was reading [Anthropic's research post](https://www.anthropic.com/research/claude-code-auto-mode){:target="_blank"} where they published the numbers to quantify it. The team says manual approval prompts "sit in the middle, and in practice users accept 93% of them anyway." I learnt a new term from that research: approval fatigue, "where people stop paying close attention to what they're approving."
 
 So the vendor is telling you the approval step is mostly reflex. The same write-up lays out the two ways out. A sandbox is "safe but high-maintenance: each new capability needs configuring." Skipping permissions is "zero-maintenance but offers no protection." Teams end up in the middle with an allowlist, and that middle is where the risk sits.
 
