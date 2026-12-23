@@ -27,23 +27,25 @@ Feng, McDonald and Zhang's [Levels of Autonomy for AI Agents](https://arxiv.org/
 
 ## The rubber stamp is the real failure mode
 
-I was reading [Anthropic's research post](https://www.anthropic.com/research/claude-code-auto-mode){:target="_blank"} where they published the numbers to quantify it. The team says manual approval prompts "sit in the middle, and in practice users accept 93% of them anyway." I learnt a new term from that research: approval fatigue, "where people stop paying close attention to what they're approving."
+I was reading [Anthropic's research post](https://www.anthropic.com/research/claude-code-auto-mode){:target="_blank"} where they published the numbers to quantify it. The team says manual approval prompts "sit in the middle, and in practice users accept 93% of them anyway." I learnt a new term from that research: *approval fatigue*, "where people stop paying close attention to what they're approving."
 
 So the vendor is telling you the approval step is mostly reflex. The same write-up lays out the two ways out. A sandbox is "safe but high-maintenance: each new capability needs configuring." Skipping permissions is "zero-maintenance but offers no protection." Teams end up in the middle with an allowlist, and that middle is where the risk sits.
 
 I got there myself. I was using Claude Code to look into a production issue in our application that I got during the ELS period. It kept asking permission to read files and run commands. I kept pressing "Yes" and didn't stop to check what I was agreeing to. Only later did I realise the permission wasn't limited to the Java files I was actually working on. I only wanted it to check the files that appeared in the Splunk logs. However, Claude could now reach YAML configuration files, which were stored in a separate repository, holding environment-specific settings. It was trying to work out the flow based on my prompt.
 
-I noticed it when I was reading logs that Claude prints out. I suddenly paused to wonder why Claude was looking into something irrelevant. My first reaction was that it was burning my tokens and context, and only after a few moments did I realise it was also a security issue. Nothing bad happened. But I had widened the assistant's access to save a few clicks, and I only found out afterwards.
+I noticed it when I was reading logs that Claude prints out. I suddenly paused to wonder why Claude was looking into something irrelevant. My first reaction was that it was burning my tokens and context, and only after a few moments did I realise it was also a security issue. Nothing bad happened. But I had widened the assistant's access to save a few clicks, and I only found out afterwards. I narrowed down my permissions to what it should be.
 
 ## The settings file is an access policy
 
 I argue to look at the file differently. It reads like a personal preference, but it answers the same question an IAM policy answers: which actions can run without a human in the loop? That makes it an access policy, and it should get the review an access policy gets. AI makes the many meta lessons we have accumulated over the years even more valuable.
 
-"Whoever set it up" isn't an answer, there must be an owner. Claude Code reads a project settings file that normally gets committed to the repository, plus a personal local file meant for one developer. The committed file can go through pull request review like any other code. The local one is where broad allowlists build up quietly, and nobody else ever sees them.
+A team must own the file. Claude Code reads a project settings file that normally gets committed to the repository, plus a personal local file, `.claude/settings.local.json`. The committed file can go through pull request review. The local one is where approvals pile up: each "Yes, and don't ask again" adds an allow rule, and git ignores the file, so it never shows up in a diff. The simplest way to see what it allows is `/permissions`, which lists each rule with the settings file it came from. On Windows, that file sits in the folder you started Claude Code from, so check there, not only at the repository root.
 
 If one line lets an agent push to a shared branch, whoever approves that line should know what it allows. A diff that widens what the agent can do deserves the same scrutiny as a change to a firewall rule.
 
 Then the default. Keep the allowlist short and explicit. Anything not on it should ask, and anything sensitive should be refused outright.
+
+I am old schools about this. Reviewing the committed file isn't the same as knowing what the agent can do. The effective policy also includes your local settings and any managed settings your organization deploys. You want to test it: put a dummy config file in a sibling directory, add a deny rule that covers it, and check the read is refused. Also check that a fixture inside the repo still reads without a prompt. That turns the YAML incident into a check you can rerun whenever the settings change, without touching real config.
 
 ## Reversibility is the test I use
 
