@@ -26,6 +26,8 @@ package-lock.json
 _sass/vendors
 assets/js/dist
 CLAUDE.md
+_posts/social_media_promo/
+_posts/sample/
 
 # Hidden system files
 *~
