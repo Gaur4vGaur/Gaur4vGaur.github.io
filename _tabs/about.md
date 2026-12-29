@@ -19,3 +19,5 @@ I'm open to conversations around:
 - **Consulting or speaking** — engagements where deep technical and leadership experience adds value
 
 If any of that resonates, feel free to reach out via [email](mailto:gaurav@gaurgaurav.com) or connect on [LinkedIn](https://www.linkedin.com/in/gaur4vgaur/).
+
+Also subscribe with [WhatsApp](https://whatsapp.com/channel/0029Vaa3KAp7YSd2X7cIrX0q)
